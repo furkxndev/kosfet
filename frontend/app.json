@@ -1,0 +1,78 @@
+{
+  "expo": {
+    "name": "Koşfet",
+    "slug": "kosfet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "kosfet",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "backgroundColor": "#0B0F14",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kosfet.app",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "location",
+          "fetch"
+        ],
+        "NSLocationWhenInUseUsageDescription": "Koşfet, koşunu kaydedip geçtiğin bölgeleri haritada fethetmek için konumunu kullanır.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Ekran kapalıyken de koşunu kesintisiz kaydedip bölgelerini işaretleyebilmek için arka planda konum erişimi gerekir.",
+        "NSMotionUsageDescription": "Adım ve hareket verisi, koşu istatistiklerinin doğruluğu için kullanılır."
+      }
+    },
+    "android": {
+      "package": "com.kosfet.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0F14",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B0F14",
+          "dark": {
+            "backgroundColor": "#0B0F14"
+          }
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Ekran kapalıyken de koşunu kesintisiz kaydedip bölgelerini işaretleyebilmek için arka planda konum erişimi gerekir.",
+          "locationWhenInUsePermission": "Koşfet, koşunu kaydedip geçtiğin bölgeleri haritada fethetmek için konumunu kullanır.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

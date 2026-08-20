@@ -1,0 +1,46 @@
+name: kosfet
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kosfet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kosfet}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kosfet}
+      POSTGRES_DB: ${POSTGRES_DB:-kosfet}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - kosfet_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: ./backend
+    container_name: kosfet-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      # container networking overrides the values coming from backend/.env
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: ${POSTGRES_USER:-kosfet}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-kosfet}
+      DB_NAME: ${POSTGRES_DB:-kosfet}
+      PORT: 3000
+    ports:
+      - "${API_PORT:-3000}:3000"
+
+volumes:
+  kosfet_pgdata: {}

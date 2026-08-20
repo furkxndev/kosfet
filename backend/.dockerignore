@@ -1,0 +1,30 @@
+# dependencies & build output (rebuilt inside the image)
+node_modules
+dist
+build
+coverage
+
+# local environment / secrets
+.env
+.env.*
+!.env.example
+
+# vcs & tooling
+.git
+.gitignore
+.github
+.vscode
+.idea
+.dockerignore
+Dockerfile
+
+# docs & noise
+*.md
+*.log
+npm-debug.log*
+.DS_Store
+
+# tests
+test
+**/*.spec.ts
+**/*.e2e-spec.ts

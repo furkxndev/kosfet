@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# build output
+dist/
+build/
+web-build/
+*.tsbuildinfo
+
+# environment / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# expo
+.expo/
+.expo-shared/
+expo-env.d.ts
+
+# native projects (managed workflow: regenerate with `npx expo prebuild`)
+ios/
+android/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# tests / tooling
+coverage/
+.eslintcache
+
+# editors & OS
+.DS_Store
+.idea/
+*.swp
